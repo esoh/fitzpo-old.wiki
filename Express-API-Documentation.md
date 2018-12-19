@@ -1,0 +1,43 @@
+## Users
+
+### Attributes
+Attribute | Type | Description
+--|--|--
+username | string<br> _required_<br> _unique_ | Display username and identifier for the user to interact with other users. Uniqueness is case-insensitive (e.g. userNAME and USERname are not unique), but preserves case.
+email | string<br> _required_<br> _unique_ | Email used for last-resort verification and to contact users outside of website. Must be of valid email format.
+password | string<br> _required_ | Password hash used for authentication, generated with bcrypt.
+
+### Register a User
+
+A user may be registered to the database.
+
+Definition:
+```
+POST http://localhost:8080/users/
+```
+
+Example Request:
+```
+curl -X POST localhost:8080/users \
+ -H "Content-Type: application/json" \
+ -d '{
+   "username":"coolusername", 
+   "email":"mycoolemail@gmail.com", 
+   "password":"mypassword!123"
+     }'
+```
+
+Example Response:
+```
+{
+  "username":"coolusername"
+}
+```
+
+Arguments
+
+Attribute | Type | Description
+--|--|--
+username | string<br> _required_ | Display username and identifier for the user to interact with other users. Must be not be already in use. Usernames are case-insensitive with each other as identifiers (e.g. userNAME and USERname are not unique), but preserve case.
+email | string<br> _required_ | Email used for last-resort verification and to contact users outside of website. Must be of valid email format, and must not be in use.
+password | string<br> _required_ | Password to be passed in so that it can be hashed and stored. Must include at least one special character ( !@#$%^&*? ), at least one number, and at least one letter. Must be 8 or more characters long.

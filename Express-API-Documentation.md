@@ -5,6 +5,7 @@
 * [Attributes](#attributes)
 * [Register a User](#register-a-user) (POST /users/)
 * [Retrieve a User](#retrieve-a-user) (GET /users/:username)
+* [Retrieve an Email](#retrieve-an-email) (GET /users/emails/:email)
 
 ### Attributes
 Attribute | Type | Description
@@ -88,3 +89,30 @@ Arguments
 Attribute | Type | Description
 --|--|--
 username | string<br> _required_ | The username of the desired user.
+
+### Retrieve an email
+
+Retrieve an email if in use. Return an empty response otherwise.
+
+Definition:
+```
+GET /users/emails/:email
+```
+
+Example Request:
+```
+curl localhost:8080/users/emails/mycoolemail@gmail.com
+```
+
+Example Response:
+```
+{
+  "email":"mycoolemail@gmail.com"
+}
+```
+
+Arguments
+
+Attribute | Type | Description
+--|--|--
+email | string<br> _required_ | The desired email to check.

@@ -48,7 +48,7 @@ TEST_DB_NAME | string<br> default=`testGymmate` | Provides the name of the datab
 TEST_AUTH_SECRET | string<br> default=`test server secret` | Chooses the key used to verify JWT tokens. 
 
 ### Production environment
-These variables are only used when `NODE_ENV=prod`. They will be overwritten by any of the specified variables set above.
+These variables are only used when `NODE_ENV=prod`. They will be overwritten by any of the general variables set above.
 
 Variable | Value | Description
 --|--|--

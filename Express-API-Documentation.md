@@ -1,5 +1,11 @@
 ## Users
 
+### Table of Contents
+
+* [Attributes](#attributes)
+* [Register a User](#register-a-user) (POST /users/)
+* [Retrieve a User](#retrieve-a-user) (GET /users/:username)
+
 ### Attributes
 Attribute | Type | Description
 --|--|--

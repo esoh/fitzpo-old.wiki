@@ -15,7 +15,7 @@ For complete application functionality, `S3_SECRET_KEY`, `S3_KEY`, and `S3_REGIO
 
 Variable | Value | Description
 --|--|--
-NODE_ENV | `dev`\|`test`\|`prod`<br> default=`dev` | Chooses the environment to run in.
+NODE_ENV | `dev`\|`test`\|`prod`<br> default=`dev` | Chooses the environment to run in. See below for config defaults for each of the environments.
 APP_PORT | int | Chooses the port to run the backend on.
 DB_HOST | string | Provides the host url of the database.
 DB_PORT | string | Provides the port of the database.

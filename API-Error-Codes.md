@@ -8,3 +8,4 @@ Error Code | Error | Additional Properties | Description
 1006 | UnauthorizedError || Not authorized to perform this request.
 1007 | DatabaseError || There was a problem with this request on the database.
 1008 | NoTokenError || Expected a token but was not found.
+1009 | ResourceNotFound || Resource with given search terms not found on the database.

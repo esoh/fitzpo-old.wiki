@@ -163,3 +163,25 @@ No token found | 1008
 Bad token | 1001 
 Schema validation error | 1004
 Schema database error | 1007
+
+#### DELETE /user/exercise-logs/:id
+Deletes a user's exercise log
+```
+request: {
+    headers: {
+        cookie: ACCESS_TOKEN
+    }
+}
+```
+
+```
+response: {}
+```
+
+Failure type | Error response code
+--|--
+User with decoded username not found | 1001 
+No token found | 1008
+Bad token | 1001 
+Exercise Log not found with given id | 1009
+User extracted from cookie is not the owner of the exercise log | 1006

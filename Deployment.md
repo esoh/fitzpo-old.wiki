@@ -1,4 +1,4 @@
-Deploying:
+Note: this page is in need of heavy reconstruction
 
 Create a EC2 container with new security group (webapp): HTTP/HTTPS security options from anywhere (SSH only from home internet)
 

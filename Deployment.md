@@ -34,6 +34,14 @@ In the ec2 ssh client:
 ## connect to database
 
 Set up environmental variables in .env file in /var/www/fitzpo/backend
+PROD_DB_USERNAME=''
+PROD_DB_PASSWORD=''
+PROD_DB_DATABASE=''
+PROD_DB_HOST=''
+PROD_DB_PORT=3306
+PROD_DB_DIALECT='mysql'
+PROD_APP_PORT=8080
+PROD_AUTH_SECRET='define your own secret'
 
 npm i -g sequelize-cli to set up the databases
 sequelize db:create db:migrate for both NODE_ENV=development and NODE_ENV=production

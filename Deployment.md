@@ -67,6 +67,6 @@ install nginx
 
 Create and edit /etc/nginx/conf.d/myapp.conf with proxy pass
 
-start nginx service
+service start nginx
 
 

@@ -47,7 +47,7 @@ create/ensure pm2 config file /var/www/myapp/myapp.config.js
 http://pm2.keymetrics.io/docs/usage/application-declaration/
 
 
-pm2 start myapp.config.js
+pm2 start myapp.config.js --env production
 
 
 

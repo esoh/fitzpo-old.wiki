@@ -68,21 +68,21 @@ install nginx
 Create and edit /etc/nginx/conf.d/myapp.conf with proxy pass
 `
 server {
-    server_name  fitzpo.com www.fitzpo.com;
-    root /var/www/fitzpo/root/frontend/react-src/build;
+	server_name  fitzpo.com www.fitzpo.com;
+	root /var/www/fitzpo/root/frontend/react-src/build;
 
-    location / {
-        try_files $uri /index.html;
-    }
+	location / {
+		try_files $uri /index.html;
+	}
 
-    location ^~ /api/ {
-        proxy_pass http://172.31.19.230:8080/;
-    }
+	location ^~ /api/ {
+		proxy_pass http://172.31.19.230:8080/;
+	}
 
-    error_page   500 502 503 504  /50x.html;
-    location = /50x.html {
-        root   /usr/share/nginx/html;
-    }
+	error_page   500 502 503 504  /50x.html;
+	location = /50x.html {
+ 		root   /usr/share/nginx/html;
+	}
 }
 `
 

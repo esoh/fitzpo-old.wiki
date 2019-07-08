@@ -89,5 +89,6 @@ then install certbot to enable https. Have certbot automatically edit the config
 
 `
 sudo service nginx start
+
 sudo nginx -s reload
 `

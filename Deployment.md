@@ -66,25 +66,24 @@ pm2 start myapp.config.js --env production
 install nginx
 
 Create and edit /etc/nginx/conf.d/myapp.conf with proxy pass
-`
-server {
-	server_name  fitzpo.com www.fitzpo.com;
-	root /var/www/fitzpo/root/frontend/react-src/build;
 
-	location / {
-		try_files $uri /index.html;
-	}
+	server {
+		server_name  fitzpo.com www.fitzpo.com;
+		root /var/www/fitzpo/root/frontend/react-src/build;
 
-	location ^~ /api/ {
-		proxy_pass http://172.31.19.230:8080/;
-	}
+		location / {
+			try_files $uri /index.html;
+		}
 
-	error_page   500 502 503 504  /50x.html;
-	location = /50x.html {
- 		root   /usr/share/nginx/html;
+		location ^~ /api/ {
+			proxy_pass http://172.31.19.230:8080/;
+		}
+
+		error_page   500 502 503 504  /50x.html;
+		location = /50x.html {
+ 			root   /usr/share/nginx/html;
+		}
 	}
-}
-`
 
 then install certbot to enable https. Have certbot automatically edit the config.
 

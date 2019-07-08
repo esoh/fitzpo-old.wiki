@@ -33,7 +33,7 @@ In the ec2 ssh client:
 
 ## connect to database
 
-Set up environmental variables in .env file in /var/www/fitzpo/backend
+Set up environmental variables in .env file in /var/www/myapp/backend
 ```
 PROD_DB_USERNAME=''
 PROD_DB_PASSWORD=''
@@ -66,17 +66,19 @@ pm2 start myapp.config.js --env production
 install nginx
 
 Create and edit /etc/nginx/conf.d/myapp.conf with proxy pass
+
+example:
 ```
 server {
-	server_name  fitzpo.com www.fitzpo.com;
-	root /var/www/fitzpo/root/frontend/react-src/build;
+	server_name  myapp.com www.myapp.com;
+	root /var/www/myapp/root/frontend/react-src/build;
 
 	location / {
 		try_files $uri /index.html;
 	}
 
 	location ^~ /api/ {
-		proxy_pass http://172.31.19.230:8080/;
+		proxy_pass http://privateIpHere:port/;
 	}
 
 	error_page   500 502 503 504  /50x.html;
@@ -97,3 +99,6 @@ To reload nginx:
 ```
 sudo nginx -s reload
 ```
+To reload the server:
+```
+sudo pm2 startOrRestart /var/www/myapp/myapp.config.js --env production
